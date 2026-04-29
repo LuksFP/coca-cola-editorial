@@ -1,0 +1,88 @@
+<svg width="420" height="1180" viewBox="0 0 420 1180" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glassBody" x1="210" y1="120" x2="210" y2="1050" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1A0F10"/>
+      <stop offset="0.28" stop-color="#2B1516"/>
+      <stop offset="0.62" stop-color="#140C0D"/>
+      <stop offset="1" stop-color="#090707"/>
+    </linearGradient>
+    <linearGradient id="glassHighlight" x1="116" y1="210" x2="226" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="rgba(255,255,255,0.88)"/>
+      <stop offset="0.2" stop-color="rgba(255,255,255,0.08)"/>
+      <stop offset="0.52" stop-color="rgba(255,255,255,0)"/>
+      <stop offset="1" stop-color="rgba(255,255,255,0.32)"/>
+    </linearGradient>
+    <linearGradient id="labelRed" x1="81" y1="0" x2="341" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B20810"/>
+      <stop offset="0.54" stop-color="#E41C23"/>
+      <stop offset="1" stop-color="#87060D"/>
+    </linearGradient>
+    <linearGradient id="capMetal" x1="176" y1="36" x2="244" y2="132" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FDFDFD"/>
+      <stop offset="0.4" stop-color="#E2E2E2"/>
+      <stop offset="1" stop-color="#919191"/>
+    </linearGradient>
+    <radialGradient id="shadowGrad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(208 1100) rotate(90) scale(80 148)">
+      <stop stop-color="#000000" stop-opacity="0.36"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blurShadow" x="30" y="1005" width="356" height="154" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+      <feGaussianBlur stdDeviation="12" result="effect1_foregroundBlur_0_1"/>
+    </filter>
+    <filter id="bodyShadow" x="16" y="39" width="390" height="1065" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="34"/>
+      <feGaussianBlur stdDeviation="26"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.05 0 0 0 0 0.03 0 0 0 0 0.03 0 0 0 0.24 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#blurShadow)">
+    <ellipse cx="208" cy="1082" rx="128" ry="46" fill="url(#shadowGrad)"/>
+  </g>
+
+  <g filter="url(#bodyShadow)">
+    <rect x="180" y="38" width="60" height="98" rx="22" fill="url(#capMetal)"/>
+    <rect x="164" y="84" width="92" height="38" rx="18" fill="#F8F8F8" fill-opacity="0.72"/>
+
+    <path d="M169 144C169 116.386 191.386 94 219 94H201C228.614 94 251 116.386 251 144V204C251 225.691 257.915 246.82 270.751 264.122C289.77 289.757 300 321.112 300 352.677V842C300 939.755 259.755 1002 208 1002C156.245 1002 116 939.755 116 842V352.677C116 321.112 126.23 289.757 145.249 264.122C158.085 246.82 165 225.691 165 204V144H169Z" fill="url(#glassBody)"/>
+
+    <path d="M188 127C188 112.641 199.641 101 214 101C228.359 101 240 112.641 240 127V189C240 216.635 247.799 243.71 262.494 267.114C278.078 291.95 286 320.523 286 349.847V839C286 884.738 276.466 924.934 260.547 953.4C247.504 976.729 229.891 989 208 989C186.109 989 168.496 976.729 155.453 953.4C139.534 924.934 130 884.738 130 839V349.847C130 320.523 137.922 291.95 153.506 267.114C168.201 243.71 176 216.635 176 189V127H188Z" stroke="#3B2325" stroke-opacity="0.66" stroke-width="2"/>
+
+    <path d="M155 230C145.5 255 129 286 129 339V845C129 928 165 978 208 978C251 978 287 928 287 845V339C287 286 270.5 255 261 230C274.5 258.5 311 286 311 354V838C311 948 264 1020 208 1020C152 1020 105 948 105 838V354C105 286 141.5 258.5 155 230Z" fill="#070606" fill-opacity="0.36"/>
+
+    <path d="M152 193H266C277.314 193 286 201.686 286 213V286H132V213C132 201.686 140.686 193 152 193Z" fill="#150F10" fill-opacity="0.62"/>
+
+    <path d="M81 401C81 386.088 93.0883 374 108 374H312C326.912 374 339 386.088 339 401V641C339 655.912 326.912 668 312 668H108C93.0883 668 81 655.912 81 641V401Z" fill="url(#labelRed)"/>
+
+    <path d="M106 402H313C323.493 402 332 410.507 332 421V622C332 632.493 323.493 641 313 641H106C95.5066 641 87 632.493 87 622V421C87 410.507 95.5066 402 106 402Z" stroke="#F8D1D4" stroke-opacity="0.7" stroke-width="2"/>
+
+    <path d="M121 426C121 410.536 133.536 398 149 398H269C284.464 398 297 410.536 297 426V614C297 629.464 284.464 642 269 642H149C133.536 642 121 629.464 121 614V426Z" fill="#F8EFE7" fill-opacity="0.96"/>
+
+    <path d="M128 518C146 477.5 182 454 208 454C234 454 270 477.5 288 518C270 558.5 234 582 208 582C182 582 146 558.5 128 518Z" fill="#E41C23"/>
+    <path d="M144 442C163 419.5 186.5 406 208 406C229.5 406 253 419.5 272 442" stroke="#E41C23" stroke-width="16" stroke-linecap="round"/>
+    <path d="M144 598C163 620.5 186.5 634 208 634C229.5 634 253 620.5 272 598" stroke="#E41C23" stroke-width="16" stroke-linecap="round"/>
+
+    <text x="210" y="530" text-anchor="middle" fill="#FFF6F1" font-size="42" font-family="Nimbus Roman, Noto Serif, serif" font-style="italic" font-weight="700" letter-spacing="-1.2">Coca-Cola</text>
+    <text x="210" y="475" text-anchor="middle" fill="#8A090F" font-size="13" font-family="Noto Sans, sans-serif" font-weight="700" letter-spacing="4">REAL MAGIC</text>
+    <text x="210" y="573" text-anchor="middle" fill="#8A090F" font-size="13" font-family="Noto Sans, sans-serif" font-weight="700" letter-spacing="4">SINCE 1886</text>
+
+    <path d="M139 225C147.5 236.5 167 251 208 251C249 251 268.5 236.5 277 225" stroke="#FFF5F2" stroke-opacity="0.16" stroke-width="4" stroke-linecap="round"/>
+
+    <path d="M134 146C134 131.641 145.641 120 160 120H258C272.359 120 284 131.641 284 146V205C284 232.273 293.019 258.782 309.669 279.861C330.243 305.912 342 338.161 342 372V838C342 962.728 281.383 1046 208 1046C134.617 1046 74 962.728 74 838V372C74 338.161 85.7574 305.912 106.331 279.861C122.981 258.782 132 232.273 132 205V146H134Z" stroke="rgba(255,255,255,0.08)" stroke-width="3"/>
+
+    <path d="M126 182C126 139 156 102 208 102C260 102 290 139 290 182" stroke="rgba(255,255,255,0.12)" stroke-width="3"/>
+    <path d="M137 226C141 246 121 299 121 358V830C121 919 158 983 208 983C258 983 295 919 295 830V358C295 299 275 246 279 226" stroke="rgba(255,255,255,0.06)" stroke-width="2"/>
+
+    <path d="M139 201C139 162.34 170.34 131 209 131C247.66 131 279 162.34 279 201V247H139V201Z" fill="url(#glassHighlight)" fill-opacity="0.32"/>
+    <path d="M126 330C149 296 168 289 180 289C192 289 203 301 203 325V851C203 891 182 925 162 925C142 925 126 885 126 842V330Z" fill="url(#glassHighlight)" fill-opacity="0.54"/>
+    <path d="M221 281C236 281 251 293 263 316C276 340 287 380 287 423V824C287 880 267 924 245 924C223 924 214 882 214 841V316C214 292 214 281 221 281Z" fill="#FFFDFC" fill-opacity="0.05"/>
+
+    <ellipse cx="208" cy="1042" rx="51" ry="12" fill="rgba(255,255,255,0.08)"/>
+  </g>
+</svg>

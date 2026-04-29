@@ -1,0 +1,46 @@
+<svg width="760" height="920" viewBox="0 0 760 920" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="glassOuter" x1="380" y1="84" x2="380" y2="840" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF8"/>
+      <stop offset="0.3" stop-color="#F7EEE3"/>
+      <stop offset="1" stop-color="#D1C1B2"/>
+    </linearGradient>
+    <linearGradient id="colaFill" x1="380" y1="210" x2="380" y2="812" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5F221C"/>
+      <stop offset="0.42" stop-color="#3E1513"/>
+      <stop offset="1" stop-color="#210B0B"/>
+    </linearGradient>
+    <radialGradient id="foamGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(378 216) rotate(90) scale(108 230)">
+      <stop stop-color="#FFF5E9"/>
+      <stop offset="1" stop-color="#FFF5E9" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glassShadow" x="90" y="82" width="580" height="810" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="34"/>
+      <feGaussianBlur stdDeviation="34"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.13 0 0 0 0 0.04 0 0 0 0 0.05 0 0 0 0.2 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="380" cy="858" rx="190" ry="38" fill="#190909" fill-opacity="0.3"/>
+
+  <g filter="url(#glassShadow)">
+    <path d="M228 116C227.689 97.8741 242.264 83 260.391 83H499.609C517.736 83 532.311 97.8741 532 116L518.99 680.468C516.869 772.416 442.037 846 350.069 846H409.931C317.963 846 243.131 772.416 241.01 680.468L228 116Z" fill="url(#glassOuter)" fill-opacity="0.28" stroke="rgba(255,255,255,0.65)" stroke-width="6"/>
+
+    <path d="M261 170C260.848 157.991 270.54 148.176 282.549 148H477.451C489.46 148.176 499.152 157.991 499 170L487.56 653.901C486.052 717.442 434.279 768 370.721 768H389.279C325.721 768 273.948 717.442 272.44 653.901L261 170Z" fill="url(#colaFill)"/>
+
+    <ellipse cx="380" cy="220" rx="124" ry="46" fill="url(#foamGlow)" fill-opacity="0.75"/>
+    <path d="M281 202C302.5 188 328 180 380 180C432 180 458 188 479 202" stroke="#EFDAC7" stroke-width="10" stroke-linecap="round" stroke-opacity="0.8"/>
+
+    <path d="M314 122L362 194C375.366 214.049 405.166 214.304 418.873 194.487L466 126" stroke="#F7F0E8" stroke-opacity="0.62" stroke-width="14" stroke-linecap="round"/>
+    <path d="M304 316L342 364C354.426 379.696 378.3 376.706 386.549 358.77L408.202 311.699C416.679 293.268 441.454 291.188 452.969 307.901L480 347" stroke="#F0F6FF" stroke-opacity="0.34" stroke-width="12" stroke-linecap="round"/>
+    <path d="M292 438L322 482C334.113 499.766 361.017 498.978 372.072 480.54L390.628 449.592C400.952 432.379 425.43 430.738 438.175 446.246L470 485" stroke="#EAF2FF" stroke-opacity="0.26" stroke-width="12" stroke-linecap="round"/>
+    <path d="M278 574L328 624C341.858 637.858 364.829 635.906 376.13 619.899L407 576.176C418.429 559.997 441.322 558.198 455.16 572.42L486 604" stroke="#EDF5FF" stroke-opacity="0.22" stroke-width="12" stroke-linecap="round"/>
+
+    <path d="M278 168C281 260 302 666 320 785" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="16" stroke-linecap="round"/>
+    <path d="M470 166C470 274 455 676 437 785" stroke="#FFFFFF" stroke-opacity="0.08" stroke-width="12" stroke-linecap="round"/>
+  </g>
+</svg>

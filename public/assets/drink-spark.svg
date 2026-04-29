@@ -1,0 +1,27 @@
+<svg width="640" height="820" viewBox="0 0 640 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="sparkGlass" x1="320" y1="90" x2="320" y2="764" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5EFE8"/>
+      <stop offset="1" stop-color="#CBBEAF"/>
+    </linearGradient>
+    <linearGradient id="sparkFill" x1="320" y1="194" x2="320" y2="734" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#5E211D"/>
+      <stop offset="0.58" stop-color="#311211"/>
+      <stop offset="1" stop-color="#160909"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="320" cy="770" rx="156" ry="26" fill="#000000" fill-opacity="0.28"/>
+  <path d="M214 96C214 81.6406 225.641 70 240 70H400C414.359 70 426 81.6406 426 96V174C426 191.673 432.193 208.788 443.506 222.361C459.736 241.828 469 266.37 469 291.714V652C469 737.604 399.604 807 314 807H326C240.396 807 171 737.604 171 652V291.714C171 266.37 180.264 241.828 196.494 222.361C207.807 208.788 214 191.673 214 174V96Z" fill="url(#sparkGlass)" fill-opacity="0.22" stroke="rgba(255,255,255,0.64)" stroke-width="6"/>
+  <path d="M204 194H436V638C436 709.797 379.797 766 308 766H332C260.203 766 204 709.797 204 638V194Z" fill="url(#sparkFill)"/>
+  <path d="M220 154C230 144 248 134 320 134C392 134 410 144 420 154" stroke="#EFE4D7" stroke-opacity="0.82" stroke-width="10" stroke-linecap="round"/>
+  <path d="M261 98L300 168C312.228 189.927 344.412 189.52 356.081 167.292L393 97" stroke="#FFF7EF" stroke-opacity="0.7" stroke-width="12" stroke-linecap="round"/>
+  <path d="M218 282C250 254 284 242 320 242C356 242 390 254 422 282" stroke="#C86544" stroke-width="12" stroke-linecap="round"/>
+  <path d="M218 356C250 328 284 316 320 316C356 316 390 328 422 356" stroke="#B73B28" stroke-width="12" stroke-linecap="round"/>
+  <path d="M218 430C250 402 284 390 320 390C356 390 390 402 422 430" stroke="#8D2319" stroke-width="12" stroke-linecap="round"/>
+  <rect x="240" y="446" width="160" height="174" rx="80" fill="#E41C23"/>
+  <text x="320" y="546" text-anchor="middle" fill="#FFF7F3" font-size="34" font-family="Nimbus Roman, Noto Serif, serif" font-style="italic" font-weight="700">Coca-Cola</text>
+  <circle cx="446" cy="160" r="44" fill="#F4D660"/>
+  <path d="M424 142L468 178" stroke="#F9EAB3" stroke-width="10" stroke-linecap="round"/>
+  <path d="M222 202C242 322 256 534 266 724" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="14" stroke-linecap="round"/>
+</svg>

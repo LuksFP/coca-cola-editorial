@@ -1,0 +1,27 @@
+<svg width="640" height="820" viewBox="0 0 640 820" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cherryGlass" x1="320" y1="96" x2="320" y2="764" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8F3"/>
+      <stop offset="1" stop-color="#D0C1BA"/>
+    </linearGradient>
+    <linearGradient id="cherryFill" x1="320" y1="188" x2="320" y2="706" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#611E25"/>
+      <stop offset="0.48" stop-color="#3A1218"/>
+      <stop offset="1" stop-color="#18090C"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="320" cy="768" rx="156" ry="28" fill="#000000" fill-opacity="0.3"/>
+  <path d="M228 126C228 101.699 247.699 82 272 82H368C392.301 82 412 101.699 412 126V196C412 231.346 423.97 265.649 445.946 293.341L449.257 297.515C467.746 320.821 478 349.69 478 379.44V544C478 665.503 409.503 734 288 734H352C230.497 734 162 665.503 162 544V379.44C162 349.69 172.254 320.821 190.743 297.515L194.054 293.341C216.03 265.649 228 231.346 228 196V126Z" fill="url(#cherryGlass)" fill-opacity="0.18" stroke="rgba(255,255,255,0.58)" stroke-width="6"/>
+  <path d="M188 220H452V534C452 640.038 366.038 726 260 726H380C273.962 726 188 640.038 188 534V220Z" fill="url(#cherryFill)"/>
+  <path d="M200 254C228 232 268 218 320 218C372 218 412 232 440 254" stroke="#9E2B39" stroke-width="12" stroke-linecap="round"/>
+  <path d="M224 214L308 108" stroke="#C0E491" stroke-width="10" stroke-linecap="round"/>
+  <path d="M416 194C444.719 194 468 170.719 468 142C468 113.281 444.719 90 416 90C387.281 90 364 113.281 364 142C364 170.719 387.281 194 416 194Z" fill="#C3152B"/>
+  <path d="M364 132C384 114 405 112 426 126" stroke="#F6A4B7" stroke-width="8" stroke-linecap="round"/>
+  <path d="M234 316C259 338 290 350 320 350C350 350 381 338 406 316" stroke="#DF4A59" stroke-width="12" stroke-linecap="round"/>
+  <path d="M234 410C259 432 290 444 320 444C350 444 381 432 406 410" stroke="#C02E40" stroke-width="12" stroke-linecap="round"/>
+  <path d="M234 504C259 526 290 538 320 538C350 538 381 526 406 504" stroke="#8E1F30" stroke-width="12" stroke-linecap="round"/>
+  <rect x="244" y="430" width="152" height="126" rx="63" fill="#FF6B6F"/>
+  <text x="320" y="505" text-anchor="middle" fill="#5A0914" font-size="28" font-family="Nimbus Roman, Noto Serif, serif" font-style="italic" font-weight="700">Cherry</text>
+  <path d="M232 234C244 344 254 516 260 708" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="14" stroke-linecap="round"/>
+</svg>
