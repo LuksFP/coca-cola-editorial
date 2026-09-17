@@ -9,7 +9,7 @@ export const Bottle = forwardRef<HTMLDivElement>(function Bottle(_, ref) {
       <div className="bottle-halo" />
       <motion.img
         className="bottle-image"
-        src="/assets/coke-original-can.png"
+        src="/assets/coke-original-can.webp"
         alt=""
         loading="eager"
         draggable="false"

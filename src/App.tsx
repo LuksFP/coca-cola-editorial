@@ -36,7 +36,7 @@ const flavors: FlavorItem[] = [
     name: 'Coca-Cola Original',
     note: 'O sabor clássico que define a marca e continua sendo o centro da história.',
     detail: 'Vermelho, gelo e reconhecimento imediato em cada detalhe.',
-    image: '/assets/coke-original-can.png',
+    image: '/assets/coke-original-can.webp',
     artX: '0rem',
     artY: '0rem',
     artRotate: '0deg',
@@ -52,7 +52,7 @@ const flavors: FlavorItem[] = [
     name: 'Coca-Cola Zero Açúcar',
     note: 'A mesma assinatura da Coca-Cola, com zero açúcar e presença limpa.',
     detail: 'Mais contraste, mesma identidade e o mesmo impacto visual de sempre.',
-    image: '/assets/coke-zero-can.png',
+    image: '/assets/coke-zero-can.webp',
     artX: '-0.5rem',
     artY: '0.5rem',
     artRotate: '-6deg',
@@ -68,7 +68,7 @@ const flavors: FlavorItem[] = [
     name: 'Coca-Cola Diet',
     note: 'Leve no açúcar, seca no final e fiel à experiência Coca-Cola.',
     detail: 'Uma versão clássica para continuar gelada, icônica e fácil de reconhecer.',
-    image: '/assets/coke-diet-can.png',
+    image: '/assets/coke-diet-can.webp',
     artX: '0.25rem',
     artY: '-0.1rem',
     artRotate: '-3deg',
@@ -84,7 +84,7 @@ const flavors: FlavorItem[] = [
     name: 'Coca-Cola Vanilla',
     note: 'Notas cremosas, final doce e aquele brilho de edição especial.',
     detail: 'Uma versão para servir diferente sem perder a assinatura da marca.',
-    image: '/assets/coke-vanilla-can.png',
+    image: '/assets/coke-vanilla-can.webp',
     artX: '-0.15rem',
     artY: '-0.25rem',
     artRotate: '-2deg',
@@ -100,7 +100,7 @@ const flavors: FlavorItem[] = [
     name: 'Coca-Cola Café',
     note: 'Coca-Cola com toque de café para uma pausa mais intensa e urbana.',
     detail: 'O vermelho clássico encontra notas tostadas em uma versão mais marcante.',
-    image: '/assets/coke-coffee-can.png',
+    image: '/assets/coke-coffee-can.webp',
     artX: '0.25rem',
     artY: '0rem',
     artRotate: '4deg',
@@ -120,7 +120,7 @@ const recipes: RecipeItem[] = [
     description:
       'Coca-Cola gelada com sorvete de baunilha, aquele clássico de lanchonete antiga.',
     detail: 'Cremoso, retrô e feito para servir bem gelado.',
-    artwork: '/assets/coke-glass-real.png',
+    artwork: '/assets/coke-glass-real.webp',
     accent: '#f3d6a3',
   },
   {
@@ -130,7 +130,7 @@ const recipes: RecipeItem[] = [
     description:
       'Inspirada no Lexington Candy Shop: xarope de Coca-Cola, soda e sorvete de baunilha no copo.',
     detail: 'Soda fountain, espuma cremosa e balcão de 1925.',
-    artwork: '/assets/coke-float.png',
+    artwork: '/assets/coke-float.webp',
     accent: '#f0c78f',
   },
   {
@@ -140,7 +140,7 @@ const recipes: RecipeItem[] = [
     description:
       'Copo baixo, gelo, espuma e Coca-Cola recém-servida como nos anúncios clássicos.',
     detail: 'Borbujas, gelo e aquele brilho âmbar de refrigerante servido na hora.',
-    artwork: '/assets/coke-served-glass.png',
+    artwork: '/assets/coke-served-glass.webp',
     accent: '#d46a22',
   },
 ];

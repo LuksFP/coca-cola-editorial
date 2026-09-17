@@ -78,7 +78,7 @@ export const CTA = forwardRef<HTMLElement>(function CTA(_, ref) {
             <span data-parallax="28" />
           </div>
           <img
-            src="/assets/coke-glass-real.png"
+            src="/assets/coke-glass-real.webp"
             alt=""
             aria-hidden="true"
             draggable="false"

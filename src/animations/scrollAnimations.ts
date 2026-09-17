@@ -276,12 +276,16 @@ function buildScrollTargets({
       return;
     }
 
+    // o hero já nasce ocupando a tela: medido como as outras seções o
+    // progresso sairia saturado em 1 e a camada nunca se moveria
+    const insideHero = hero.contains(element);
+
     targets.push({
       element,
-      from: amount,
-      to: -amount,
-      start: 1,
-      end: 0,
+      from: insideHero ? 0 : amount,
+      to: insideHero ? -amount : -amount,
+      start: insideHero ? 0 : 1,
+      end: insideHero ? -1 : 0,
       unit: 'px',
       property: 'translateY',
     });
@@ -328,7 +332,12 @@ function applyScrollTarget(target: ScrollTarget, sectionRects: Map<HTMLElement, 
   target.element.style.setProperty('--scroll-y', `${value}${target.unit ?? 'px'}`);
 }
 
-function createBottleController(root: HTMLElement, bottle: HTMLElement, flavors: HTMLElement) {
+function createBottleController(
+  root: HTMLElement,
+  bottle: HTMLElement,
+  flavors: HTMLElement,
+  experience: HTMLElement,
+) {
   const flavorSlot = flavors.querySelector<HTMLElement>('[data-flavor-slot]');
   const bottleImage = bottle.querySelector<HTMLImageElement>('.bottle-image');
   const bottleHalo = bottle.querySelector<HTMLElement>('.bottle-halo');
@@ -384,6 +393,16 @@ function createBottleController(root: HTMLElement, bottle: HTMLElement, flavors:
     };
   };
 
+  // a lata viajante só entra em cena quando a seção do cotidiano (que já tem a
+  // sua própria lata) sai da tela — antes disso as duas se sobrepõem
+  const getVisibility = () => {
+    const rect = experience.getBoundingClientRect();
+    const fadeStart = window.innerHeight * 0.4;
+    const fadeEnd = window.innerHeight * 0.05;
+
+    return clamp((fadeStart - rect.bottom) / (fadeStart - fadeEnd));
+  };
+
   const getTravelProgress = () => {
     const slotRect = flavorSlot.getBoundingClientRect();
     const slotDocumentCenter = window.scrollY + slotRect.top + slotRect.height / 2;
@@ -399,12 +418,9 @@ function createBottleController(root: HTMLElement, bottle: HTMLElement, flavors:
     const target = poseToTarget();
     const progress = getTravelProgress();
 
-    const start: BottlePose = {
-      x: 0,
-      y: 0,
-      scale: isDesktop ? 0.9 : 0.84,
-      rotation: isDesktop ? 3 : 0.5,
-    };
+    const start: BottlePose = isDesktop
+      ? viewportPose(0.87, 0.56, 0.66, 7)
+      : viewportPose(0.95, 1.0, 0.42, 6);
 
     const rightGate = isDesktop
       ? viewportPose(0.82, 0.43, 0.78, 9)
@@ -430,7 +446,7 @@ function createBottleController(root: HTMLElement, bottle: HTMLElement, flavors:
     const progress = getTravelProgress();
     const pose = calculatePose();
 
-    bottle.style.opacity = '1';
+    bottle.style.opacity = getVisibility().toFixed(3);
     bottle.style.transformOrigin = '50% 50%';
     bottle.style.transform = [
       'translateX(-50%)',
@@ -460,8 +476,8 @@ function createBottleController(root: HTMLElement, bottle: HTMLElement, flavors:
 
   const imageReady = () => requestUpdate();
 
-  bottle.style.opacity = '1';
-  bottle.style.willChange = 'transform';
+  bottle.style.opacity = '0';
+  bottle.style.willChange = 'transform, opacity';
   requestUpdate();
 
   window.addEventListener('scroll', requestUpdate, { passive: true });
@@ -502,16 +518,14 @@ export function initScrollAnimations({
   let frame = 0;
 
   if (prefersReducedMotion) {
-    bottle.style.opacity = '1';
-    bottle.style.transform = 'translateX(-50%) scale(0.9) rotate(0deg)';
+    bottle.style.opacity = '0';
     return () => {
       bottle.style.removeProperty('opacity');
-      bottle.style.removeProperty('transform');
     };
   }
 
   cleanups.push(revealElements(root, hero));
-  cleanups.push(createBottleController(root, bottle, flavors));
+  cleanups.push(createBottleController(root, bottle, flavors, experience));
 
   const updateScrollEffects = () => {
     frame = 0;

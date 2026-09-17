@@ -109,17 +109,17 @@ export const Experience = forwardRef<HTMLElement>(function Experience(_, ref) {
           viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
           transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
         >
-          <div className="experience-media-frame" data-parallax="12">
+          <div className="experience-media-frame is-can" data-parallax="12">
             <img
-              src="/assets/coke-glass-real.png"
-              alt="Copo de Coca-Cola com gelo"
+              src="/assets/coke-original-can.webp"
+              alt="Lata de Coca-Cola Original Taste"
               loading="lazy"
               draggable="false"
             />
           </div>
           <div className="experience-caption" data-reveal="right" data-reveal-delay="220">
-            O copo, o gelo e o vermelho clássico carregam a cena sem perder a
-            simplicidade.
+            A lata inteira em cena: rótulo, brilho e o vermelho clássico
+            carregando o quadro sem ruído.
           </div>
         </motion.div>
       </div>
