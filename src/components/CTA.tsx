@@ -27,14 +27,14 @@ export const CTA = forwardRef<HTMLElement>(function CTA(_, ref) {
           transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.04 }}
         >
           <span className="eyebrow" data-reveal="left">
-            Coca-Cola no fim da jornada
+            Um último brinde
           </span>
           <h2 data-reveal="left" data-reveal-delay="80">
-            Abra a Coca-Cola. A pausa certa continua na tela.
+            A pausa termina. O sabor fica.
           </h2>
           <p data-reveal="left" data-reveal-delay="150">
-            Fecha com vermelho, gelo e o ritual que deixa a marca gravada no
-            último frame.
+            Abra uma Coca-Cola, encontre seu momento e deixe o resto acontecer
+            no ritmo do primeiro gole.
           </p>
 
           <div className="cta-actions" data-reveal="zoom" data-reveal-delay="230">
@@ -44,7 +44,7 @@ export const CTA = forwardRef<HTMLElement>(function CTA(_, ref) {
               whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             >
-              Voltar ao início
+              Voltar ao começo
             </motion.a>
             <motion.a
               className="button button-secondary"
@@ -52,7 +52,7 @@ export const CTA = forwardRef<HTMLElement>(function CTA(_, ref) {
               whileHover={reduceMotion ? undefined : { y: -4, scale: 1.01 }}
               whileTap={reduceMotion ? undefined : { scale: 0.98 }}
             >
-              Ver os momentos
+              Escolher um momento
             </motion.a>
           </div>
         </motion.div>
@@ -88,7 +88,7 @@ export const CTA = forwardRef<HTMLElement>(function CTA(_, ref) {
 
       <footer className="site-footer">
         <span data-reveal="left">Coca-Cola Brasil</span>
-        <span data-reveal="right">Experiência digital com motion e scroll</span>
+        <span data-reveal="right">O sabor de uma pausa bem feita</span>
       </footer>
     </motion.section>
   );

@@ -98,10 +98,10 @@ export const Recipes = forwardRef<HTMLElement, RecipesProps>(function Recipes(
       >
         <div>
           <span className="eyebrow eyebrow-light" data-reveal="left">
-            Momentos Coca-Cola
+            Para servir sem pressa
           </span>
           <h2 data-reveal="left" data-reveal-delay="80">
-            Combinações geladas para servir Coca-Cola do seu jeito.
+            Sirva do seu jeito. O primeiro gole é seu.
           </h2>
         </div>
 

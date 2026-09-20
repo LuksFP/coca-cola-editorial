@@ -15,17 +15,17 @@ const stats: StatItem[] = [
   {
     value: 'Global',
     label: 'presença',
-    context: 'Coca-Cola aparece em qualquer lugar, com o mesmo vermelho reconhecível.',
+    context: 'Um vermelho que chega antes do primeiro gole e fica depois dele.',
   },
   {
     value: 'Ice Cold',
     label: 'ritual',
-    context: 'A pausa gelada, o copo com gelo e o primeiro gole continuam sendo o centro.',
+    context: 'Gelo, copo e o estalo da lata. A pausa começa assim.',
   },
   {
     value: '1886',
     label: 'desde Atlanta',
-    context: 'Uma marca clássica, redesenhada aqui com linguagem de experiência digital.',
+    context: 'Mais de um século transformando pausas em memórias.',
   },
 ];
 

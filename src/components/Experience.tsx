@@ -1,25 +1,61 @@
-import { forwardRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+
+const PRODUCTS = [
+  {
+    label: 'Coca-Cola Original',
+    shortLabel: 'Original',
+    image: '/assets/coke-original-can-studio.png',
+    caption: 'Rótulo, brilho e o vermelho clássico. Nada além do necessário.',
+  },
+  {
+    label: 'Coca-Cola Zero Açúcar',
+    shortLabel: 'Zero',
+    image: '/assets/coke-zero-can.webp',
+    caption: 'Mais contraste, zero açúcar e o mesmo ritual gelado.',
+  },
+  {
+    label: 'Coca-Cola Diet',
+    shortLabel: 'Diet',
+    image: '/assets/coke-diet-can.webp',
+    caption: 'Leve, seca no final e feita para uma pausa mais leve.',
+  },
+] as const;
 
 export const Experience = forwardRef<HTMLElement>(function Experience(_, ref) {
-  const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const [productIndex, setProductIndex] = useState(0);
+  const product = PRODUCTS[productIndex];
+
+  useImperativeHandle(ref, () => sectionRef.current as HTMLElement);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    const rotation = window.setInterval(() => {
+      setProductIndex((current) => (current + 1) % PRODUCTS.length);
+    }, 4800);
+
+    return () => window.clearInterval(rotation);
+  }, []);
+
+  const showPrevious = () => {
+    setProductIndex((current) => (current - 1 + PRODUCTS.length) % PRODUCTS.length);
+  };
+
+  const showNext = () => {
+    setProductIndex((current) => (current + 1) % PRODUCTS.length);
+  };
 
   return (
-    <motion.section
-      id="story"
-      className="section experience-section"
-      ref={ref}
-      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-      whileInView={reduceMotion ? undefined : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-12% 0px -12% 0px' }}
-      transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <section id="story" className="section experience-section" ref={sectionRef}>
       <div className="experience-band">
         <div className="experience-fizz" aria-hidden="true">
-          <span data-parallax="18" />
-          <span data-parallax="28" />
-          <span data-parallax="12" />
-          <span data-parallax="22" />
+          <span />
+          <span />
+          <span />
+          <span />
         </div>
         <svg
           className="experience-bear-holder"
@@ -77,52 +113,65 @@ export const Experience = forwardRef<HTMLElement>(function Experience(_, ref) {
           <circle className="bear-holder-eye" cx="190" cy="102" r="6" />
           <circle className="bear-holder-eye" cx="265" cy="102" r="6" />
         </svg>
-        <motion.div
-          className="experience-copy"
-          initial={reduceMotion ? false : { opacity: 0, x: -18 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
-          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1], delay: 0.05 }}
-        >
-          <span className="eyebrow eyebrow-light" data-reveal="left">
-            Coca-Cola no cotidiano
+        <div className="experience-copy">
+          <span className="eyebrow eyebrow-light">
+            O ritual do original
           </span>
-          <h2 data-reveal="left" data-reveal-delay="70">
-            A pausa gelada que transforma qualquer momento em Coca-Cola.
+          <h2>
+            Tem coisas que pedem gelo, copo e tempo.
           </h2>
-          <p data-reveal="left" data-reveal-delay="130">
-            Vermelho intenso, copo gelado e aquele instante clássico em que a
-            marca entra na cena sem esforço.
+          <p>
+            O primeiro gole desacelera o mundo. O vermelho chama para perto,
+            o gelo estala e a pausa encontra seu ritmo.
           </p>
 
           <div className="experience-notes">
-            <span data-reveal="pop" data-reveal-delay="180">Gelo</span>
-            <span data-reveal="pop" data-reveal-delay="240">Vermelho icônico</span>
-            <span data-reveal="pop" data-reveal-delay="300">Taste the Feeling</span>
+            <span>Gelo até o topo</span>
+            <span>Vermelho que chama</span>
+            <span>Sabor que fica</span>
           </div>
-        </motion.div>
+        </div>
 
-        <motion.div
-          className="experience-media"
-          initial={reduceMotion ? false : { opacity: 0, x: 24 }}
-          whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-          viewport={{ once: true, margin: '-10% 0px -10% 0px' }}
-          transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1], delay: 0.12 }}
-        >
-          <div className="experience-media-frame is-can" data-parallax="12">
+        <div className="experience-media">
+          <div className="experience-media-frame is-can">
+            <div className="experience-product-label" aria-live="polite">
+              <span>{String(productIndex + 1).padStart(2, '0')}—03</span>
+              <strong>{product.shortLabel}</strong>
+            </div>
             <img
-              src="/assets/coke-original-can.webp"
-              alt="Lata de Coca-Cola Original Taste"
+              key={product.image}
+              className="experience-product-can"
+              src={product.image}
+              alt={`Lata de ${product.label}`}
               loading="lazy"
               draggable="false"
             />
+            <div className="experience-carousel-controls" aria-label="Escolher produto">
+              <button type="button" onClick={showPrevious} aria-label="Produto anterior">
+                ←
+              </button>
+              <div className="experience-carousel-dots">
+                {PRODUCTS.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item.shortLabel}
+                    className={index === productIndex ? 'is-active' : undefined}
+                    onClick={() => setProductIndex(index)}
+                    aria-label={`Mostrar Coca-Cola ${item.shortLabel}`}
+                    aria-current={index === productIndex ? 'true' : undefined}
+                  />
+                ))}
+              </div>
+              <button type="button" onClick={showNext} aria-label="Próximo produto">
+                →
+              </button>
+            </div>
           </div>
-          <div className="experience-caption" data-reveal="right" data-reveal-delay="220">
-            A lata inteira em cena: rótulo, brilho e o vermelho clássico
-            carregando o quadro sem ruído.
+          <div className="experience-caption" aria-live="polite">
+            {product.caption}
           </div>
-        </motion.div>
+        </div>
       </div>
-    </motion.section>
+    </section>
   );
 });

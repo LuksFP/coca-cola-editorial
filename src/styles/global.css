@@ -14,9 +14,10 @@
   --shadow-md: 0 18px 44px rgba(46, 22, 18, 0.1);
   --radius-xl: 2.2rem;
   --radius-lg: 1.5rem;
-  --display-font: "Archivo Variable", "Archivo", "Inter Variable", sans-serif;
-  --body-font: "Inter Variable", "Inter", sans-serif;
+  --display-font: "Archivo Variable", "Archivo", sans-serif;
+  --body-font: "Archivo Variable", "Archivo", sans-serif;
   --serif-font: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --script-font: "Great Vibes", "Snell Roundhand", cursive;
 }
 
 * {
@@ -41,6 +42,14 @@ body {
   font-size: 1rem;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+textarea,
+select {
+  font-variation-settings: "wdth" 96;
 }
 
 body::before {
@@ -490,6 +499,14 @@ img {
   transition: color 0.35s ease;
 }
 
+.brand-logo-image {
+  position: relative;
+  display: block;
+  width: clamp(6.8rem, 10vw, 8.7rem);
+  height: auto;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.12));
+}
+
 .brand-mark-icon {
   display: grid;
   place-items: center;
@@ -658,6 +675,11 @@ img {
   overflow: hidden;
   isolation: isolate;
   background: #14060a;
+  /* a borda de baixo desce em curva: a foto acompanha porque o overflow
+     do section recorta pelo mesmo raio */
+  border-bottom-left-radius: 56% 9vh;
+  border-bottom-right-radius: 56% 9vh;
+  box-shadow: 0 40px 90px -50px rgba(23, 6, 8, 0.8);
 }
 
 .hero-bg {
@@ -670,19 +692,53 @@ img {
 .hero-bg-plate {
   position: absolute;
   /* folga vertical para o parallax não descolar a foto das bordas */
-  inset: -9% 0;
-  transform: translate3d(0, var(--scroll-y, 0px), 0);
+  inset: -14% -4%;
+  transform: translate3d(
+    calc(var(--hero-px, 0px) * 0.5),
+    calc(var(--scroll-y, 0px) + var(--hero-py, 0px) * 0.5),
+    0
+  );
   will-change: transform;
+}
+
+.hero-bg-reel {
+  position: absolute;
+  left: clamp(1.25rem, 5vw, 3.5rem);
+  bottom: calc(9vh + 2.2rem);
+  display: flex;
+  gap: 0.4rem;
+  z-index: 3;
+}
+
+.hero-bg-reel i {
+  width: 1.6rem;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition: background 0.6s ease, width 0.6s ease;
+}
+
+.hero-bg-reel i.is-active {
+  width: 2.8rem;
+  background: var(--red);
 }
 
 .hero-bg-image {
   position: absolute;
   inset: 0;
+  z-index: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 38%;
   will-change: transform;
+}
+
+.hero-bg-image--cutout {
+  object-fit: contain;
+  object-position: 50% 50%;
+  padding: 5vh 8vw 9vh;
+  filter: saturate(0.9) contrast(1.04) drop-shadow(0 26px 34px rgba(0, 0, 0, 0.28));
 }
 
 .hero-motifs {
@@ -694,7 +750,11 @@ img {
 
 .hero-motif {
   position: absolute;
-  transform: translate3d(0, var(--scroll-y, 0px), 0);
+  transform: translate3d(
+    calc(var(--hero-px, 0px) * -1),
+    calc(var(--scroll-y, 0px) + var(--hero-py, 0px) * -0.6),
+    0
+  );
   will-change: transform;
 }
 
@@ -728,7 +788,12 @@ img {
   top: 16%;
   width: min(6vw, 5rem);
   opacity: 0.18;
-  transform: translate3d(0, var(--scroll-y, 0px), 0) rotate(-9deg);
+  transform: translate3d(
+      calc(var(--hero-px, 0px) * -1.6),
+      calc(var(--scroll-y, 0px) + var(--hero-py, 0px) * -1.2),
+      0
+    )
+    rotate(-9deg);
 }
 
 .hero-motif--flakes {
@@ -759,7 +824,11 @@ img {
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.12), transparent 58%);
   opacity: 0.32;
-  transform: translate3d(0, var(--scroll-y, 0px), 0);
+  transform: translate3d(
+    calc(var(--hero-px, 0px) * 1.4),
+    calc(var(--scroll-y, 0px) + var(--hero-py, 0px) * 1.1),
+    0
+  );
 }
 
 .hero-bubbles span:nth-child(1) {
@@ -851,6 +920,10 @@ img {
 
 .hero-section .hero-lead {
   max-width: 52ch;
+  font-family: var(--serif-font);
+  font-size: clamp(1.08rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
   color: rgba(255, 255, 255, 0.92);
   text-shadow: 0 2px 20px rgba(0, 0, 0, 0.6);
 }
@@ -946,6 +1019,11 @@ img {
   font-weight: 800;
 }
 
+.hero-title {
+  font-size: clamp(3.15rem, 5.8vw, 6.35rem);
+  letter-spacing: -0.04em;
+}
+
 .hero-lead,
 .section-heading p,
 .experience-copy p,
@@ -958,6 +1036,17 @@ img {
   font-size: 1rem;
   line-height: 1.7;
   color: var(--muted);
+}
+
+.section-heading p,
+.experience-copy p,
+.recipes-header p,
+.cta-panel p,
+.stats-card-header p,
+.stat-body p,
+.experience-caption {
+  font-family: var(--serif-font);
+  letter-spacing: -0.01em;
 }
 
 .hero-actions,
@@ -1060,16 +1149,18 @@ img {
 .experience-band {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
-  gap: clamp(1.4rem, 3vw, 3rem);
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  grid-template-columns: minmax(0, 1.04fr) minmax(320px, 0.96fr);
+  gap: clamp(1.2rem, 2.5vw, 2.4rem);
+  min-height: 38rem;
+  padding: clamp(1.2rem, 2.1vw, 2rem);
   border-radius: 2.4rem;
   overflow: hidden;
   color: #fff;
   background:
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.14), transparent 32%),
-    linear-gradient(135deg, #ef4b4f 0%, var(--red) 42%, var(--red-dark) 100%);
-  box-shadow: 0 36px 80px rgba(121, 6, 14, 0.24);
+    radial-gradient(circle at 78% 16%, rgba(255, 167, 159, 0.3), transparent 24%),
+    radial-gradient(circle at 12% 82%, rgba(255, 255, 255, 0.12), transparent 28%),
+    linear-gradient(135deg, #f34e52 0%, #d51d26 44%, #850d14 100%);
+  box-shadow: 0 36px 80px rgba(121, 6, 14, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .experience-band::before {
@@ -1088,10 +1179,10 @@ img {
   content: "";
   position: absolute;
   inset: -20% auto -20% 8%;
-  width: 22%;
+  width: 18%;
   background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.18), transparent);
-  transform: translate3d(var(--section-drift, 0px), 0, 0) rotate(12deg);
-  opacity: var(--section-glow, 0.34);
+  transform: translate3d(0, 0, 0) rotate(12deg);
+  opacity: 0.28;
   pointer-events: none;
 }
 
@@ -1110,9 +1201,7 @@ img {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.34);
   background: rgba(255, 255, 255, 0.12);
-  transform: translate3d(0, var(--scroll-y, 0px), 0);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
-  will-change: transform;
 }
 
 .experience-fizz span:nth-child(1) {
@@ -1144,12 +1233,11 @@ img {
   width: min(26vw, 23rem);
   min-width: 16rem;
   color: rgba(255, 255, 255, 0.82);
-  opacity: 0.42;
+  opacity: 0.2;
   z-index: 3;
   pointer-events: none;
-  transform: translate3d(calc(var(--section-drift, 0px) * -0.18), 0, 0) rotate(5deg);
+  transform: rotate(5deg);
   transform-origin: 26% 18%;
-  animation: bear-holder-breathe 7s ease-in-out infinite;
 }
 
 .bear-holder-body,
@@ -1236,7 +1324,8 @@ img {
   align-content: center;
   gap: 1.3rem;
   min-height: 36rem;
-  padding: clamp(1rem, 2vw, 1.5rem);
+  max-width: 39rem;
+  padding: clamp(1.25rem, 2vw, 2.5rem);
 }
 
 .experience-copy p,
@@ -1273,10 +1362,12 @@ img {
   position: relative;
   z-index: 2;
   min-height: 36rem;
-  border-radius: 2rem;
+  border-radius: 1.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
   background:
-    linear-gradient(180deg, rgba(27, 6, 8, 0.28), rgba(27, 6, 8, 0.36)),
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1), transparent 42%);
+    radial-gradient(circle at 50% 10%, rgba(255, 255, 255, 0.18), transparent 26%),
+    linear-gradient(180deg, rgba(36, 5, 8, 0.42), rgba(27, 6, 8, 0.72));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 40px rgba(36, 0, 5, 0.2);
 }
 
 .experience-media-frame {
@@ -1286,8 +1377,7 @@ img {
   display: grid;
   place-items: center;
   overflow: hidden;
-  transform: translate3d(0, var(--scroll-y, 0px), 0);
-  will-change: transform;
+  transform: none;
   contain: paint;
   background:
     radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.22), transparent 34%),
@@ -1300,8 +1390,8 @@ img {
   position: absolute;
   inset: 0;
   background: linear-gradient(115deg, transparent 18%, rgba(255, 255, 255, 0.12), transparent 44%);
-  opacity: var(--section-glow, 0.34);
-  transform: translate3d(var(--section-drift, 0px), 0, 0);
+  opacity: 0.28;
+  transform: none;
   pointer-events: none;
 }
 
@@ -1317,21 +1407,117 @@ img {
 
 .experience-media-frame.is-can img {
   justify-self: center;
-  height: min(76%, 27rem);
-  max-width: min(58%, 15rem);
+  height: min(94%, 33rem);
+  max-width: min(72%, 18rem);
+  mix-blend-mode: screen;
+  filter: saturate(1.08) contrast(1.04);
   /* o parallax já move o frame inteiro; repetir aqui cortava a lata no topo */
-  transform: translate(-1.2rem, 0) rotate(-4deg);
+  transform: translate(-0.4rem, 0) rotate(-4deg);
+}
+
+.experience-product-can {
+  animation: experience-product-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.experience-product-label {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 2;
+  display: grid;
+  gap: 0.16rem;
+  color: rgba(255, 255, 255, 0.78);
+  text-transform: uppercase;
+}
+
+.experience-product-label span {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.46);
+}
+
+.experience-product-label strong {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.experience-carousel-controls {
+  position: absolute;
+  left: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.experience-carousel-controls > button {
+  display: grid;
+  width: 2.2rem;
+  height: 2.2rem;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 999px;
+  background: rgba(19, 2, 5, 0.32);
+  color: #fff;
+  cursor: pointer;
+  transition: background 180ms ease, transform 180ms ease, border-color 180ms ease;
+}
+
+.experience-carousel-controls > button:hover,
+.experience-carousel-controls > button:focus-visible {
+  border-color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.experience-carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.experience-carousel-dots button {
+  width: 0.38rem;
+  height: 0.38rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.36);
+  cursor: pointer;
+  transition: width 180ms ease, background 180ms ease;
+}
+
+.experience-carousel-dots button.is-active {
+  width: 1.4rem;
+  background: #fff;
+}
+
+@keyframes experience-product-in {
+  from {
+    opacity: 0;
+    transform: translate(1.2rem, 0) rotate(-4deg) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(-0.4rem, 0) rotate(-4deg) scale(1);
+  }
 }
 
 .experience-caption {
   position: absolute;
   right: 1.2rem;
   bottom: 1.2rem;
-  max-width: 15rem;
+  max-width: 16rem;
   padding: 1rem 1.1rem;
   border-radius: 1.2rem;
   border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(0, 0, 0, 0.18);
+  background: rgba(24, 3, 6, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
   color: rgba(255, 255, 255, 0.78);
 }
 

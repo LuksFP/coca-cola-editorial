@@ -172,11 +172,10 @@ function revealElements(root: HTMLElement, hero: HTMLElement) {
 function buildScrollTargets({
   root,
   hero,
-  experience,
   flavors,
   recipes,
   cta,
-}: Pick<ScrollAnimationRefs, 'root' | 'hero' | 'experience' | 'flavors' | 'recipes' | 'cta'>) {
+}: Pick<ScrollAnimationRefs, 'root' | 'hero' | 'flavors' | 'recipes' | 'cta'>) {
   const targets: ScrollTarget[] = [
     ...queryAll(hero, '.hero-word').map((element) => ({
       element,
@@ -199,7 +198,6 @@ function buildScrollTargets({
   ];
 
   const heroStageRing = hero.querySelector<HTMLElement>('.hero-stage-ring');
-  const experienceMedia = experience.querySelector<HTMLElement>('.experience-media-frame');
   const ctaSphere = cta.querySelector<HTMLElement>('.cta-sphere');
   const allowDecorativeParallax = window.matchMedia('(min-width: 760px)').matches;
 
@@ -211,18 +209,6 @@ function buildScrollTargets({
       start: 0,
       end: 1,
       property: 'rotate',
-    });
-  }
-
-  if (experienceMedia) {
-    targets.push({
-      element: experienceMedia,
-      from: 10,
-      to: -18,
-      start: 1,
-      end: 0,
-      unit: '%' as const,
-      property: 'translateY',
     });
   }
 
@@ -263,10 +249,6 @@ function buildScrollTargets({
 
   queryAll(root, '[data-parallax]').forEach((element) => {
     if (!allowDecorativeParallax) {
-      return;
-    }
-
-    if (element === experienceMedia) {
       return;
     }
 
@@ -513,8 +495,8 @@ export function initScrollAnimations({
 }: ScrollAnimationRefs) {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cleanups: Array<() => void> = [];
-  const scrollTargets = buildScrollTargets({ root, hero, experience, flavors, recipes, cta });
-  const sections = [hero, experience, flavors, recipes, cta];
+  const scrollTargets = buildScrollTargets({ root, hero, flavors, recipes, cta });
+  const sections = [hero, flavors, recipes, cta];
   let frame = 0;
 
   if (prefersReducedMotion) {

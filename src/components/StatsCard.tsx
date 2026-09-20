@@ -22,10 +22,9 @@ export function StatsCard({ items }: StatsCardProps) {
       transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
     >
       <div className="stats-card-header">
-        <span className="eyebrow">Coca-Cola em números</span>
+        <span className="eyebrow">Uma marca, muitos momentos</span>
         <p>
-          Uma marca que atravessa gerações com o mesmo vermelho e a mesma
-          sensação de pausa gelada.
+          O mesmo vermelho atravessa gerações. O momento, esse, é sempre seu.
         </p>
       </div>
 

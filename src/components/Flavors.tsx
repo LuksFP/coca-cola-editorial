@@ -60,14 +60,14 @@ export const Flavors = forwardRef<HTMLElement, FlavorsProps>(function Flavors(
         transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
       >
         <span className="eyebrow" data-reveal="left">
-          Linha Coca-Cola
+          A linha do original
         </span>
         <h2 data-reveal="left" data-reveal-delay="80">
-          Os clássicos da marca em um layout limpo, atual e direto.
+          Um clássico para cada jeito de pausar.
         </h2>
         <p data-reveal="left" data-reveal-delay="150">
-          Cada bloco apresenta um rosto da Coca-Cola, do Original ao Zero,
-          mantendo o mesmo código visual da marca.
+          Original, Zero, Diet e sabores para quando a pausa pede outro tom —
+          sempre com a assinatura que você reconhece de longe.
         </p>
       </motion.div>
 

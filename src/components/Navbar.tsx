@@ -3,10 +3,10 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const navLinks = [
   { href: '#hero', label: 'Início' },
-  { href: '#story', label: 'Marca' },
-  { href: '#lineup', label: 'Produtos' },
+  { href: '#story', label: 'O ritual' },
+  { href: '#lineup', label: 'Sabores' },
   { href: '#drinks', label: 'Momentos' },
-  { href: '#impact', label: 'Final' },
+  { href: '#impact', label: 'Brinde' },
 ];
 
 export function Navbar() {
@@ -35,12 +35,7 @@ export function Navbar() {
     >
       <div className="site-nav-bar">
         <a className="brand-mark" href="#hero" aria-label="Coca-Cola">
-          <span className="brand-mark-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24">
-              <path d="M9.4 3h5.2l-.5 2.2c-.2.9.1 1.5.6 2.3.7 1 1 1.9.9 3l-.7 7.6c-.1 1.6-1.4 2.9-3 2.9h-1c-1.6 0-2.9-1.3-3-2.9l-.7-7.6c-.1-1.1.2-2 .9-3 .5-.8.8-1.4.6-2.3L9.4 3Z" />
-            </svg>
-          </span>
-          <span className="brand-mark-word">Coca-Cola</span>
+          <img className="brand-logo-image" src="/assets/coca-cola-logo.svg" alt="Coca-Cola" />
         </a>
 
         <nav className="site-nav-links" aria-label="Navegação principal">
@@ -62,7 +57,7 @@ export function Navbar() {
           whileHover={reduceMotion ? undefined : { y: -1 }}
           whileTap={reduceMotion ? undefined : { scale: 0.98 }}
         >
-          <span>Abrir Coca-Cola</span>
+          <span>Fazer uma pausa</span>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>

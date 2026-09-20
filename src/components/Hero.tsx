@@ -1,17 +1,16 @@
-import { forwardRef } from "react";
+import { forwardRef, useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { type StatItem } from "./StatsCard";
-import { HeroMotifs } from "./HeroMotifs";
+import { HeroBackdrop } from "./HeroBackdrop";
 
 type HeroProps = {
   stats: StatItem[];
 };
 
 const TITLE = [
-  { text: "A pausa", mark: false },
-  { text: "gelada", mark: true },
-  { text: "que o mundo", mark: false },
-  { text: "inteiro reconhece.", mark: false },
+  { text: "Toda pausa", mark: false },
+  { text: "merece um", mark: false },
+  { text: "primeiro gole.", mark: true },
 ];
 
 const TRUST_ICONS = [
@@ -36,24 +35,53 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
   ref,
 ) {
   const reduceMotion = useReducedMotion();
+  const bgRef = useRef<HTMLDivElement>(null);
+
+  // parallax de ponteiro: o fundo e os ícones respondem ao mouse, somando
+  // com o deslocamento de scroll que o initScrollAnimations já aplica
+  useEffect(() => {
+    const layer = bgRef.current;
+
+    if (!layer || reduceMotion || !window.matchMedia("(pointer: fine)").matches) {
+      return undefined;
+    }
+
+    let frame = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
+
+    const render = () => {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+      layer.style.setProperty("--hero-px", `${currentX.toFixed(2)}px`);
+      layer.style.setProperty("--hero-py", `${currentY.toFixed(2)}px`);
+
+      frame = window.requestAnimationFrame(render);
+    };
+
+    const onPointerMove = (event: PointerEvent) => {
+      targetX = (event.clientX / window.innerWidth - 0.5) * 34;
+      targetY = (event.clientY / window.innerHeight - 0.5) * 22;
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    frame = window.requestAnimationFrame(render);
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onPointerMove);
+      layer.style.removeProperty("--hero-px");
+      layer.style.removeProperty("--hero-py");
+    };
+  }, [reduceMotion]);
 
   return (
     <section id="hero" className="section hero-section" ref={ref}>
-      <div className="hero-bg" aria-hidden="true">
-        <div className="hero-bg-plate" data-parallax="86">
-          <motion.img
-            className="hero-bg-image"
-            src="/assets/hero-glass.webp"
-            alt=""
-            loading="eager"
-            draggable="false"
-            initial={reduceMotion ? false : { scale: 1.18 }}
-            animate={reduceMotion ? undefined : { scale: 1 }}
-            transition={{ duration: 9, ease: "linear" }}
-          />
-        </div>
+      <div className="hero-bg" ref={bgRef} aria-hidden="true">
+        <HeroBackdrop />
         <div className="hero-scrim" />
-        <HeroMotifs />
         <div className="hero-bubbles">
           <span data-parallax="22" />
           <span data-parallax="14" />
@@ -68,7 +96,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
         >
-          Coca-Cola Original · Taste the Feeling
+          O original · desde 1886
         </motion.span>
 
         <h1 className="hero-title">
@@ -98,8 +126,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
           animate={reduceMotion ? undefined : { opacity: 1, y: 0 }}
           transition={{ delay: 0.72, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          Gelo, vermelho e o primeiro gole. Uma página com ritmo de campanha
-          para o sabor que não precisa de apresentação.
+          Gelo no copo. A tampa abre. O resto é Coca-Cola.
         </motion.p>
 
         <motion.div
@@ -114,7 +141,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
             whileHover={reduceMotion ? undefined : { y: -3 }}
             whileTap={reduceMotion ? undefined : { scale: 0.98 }}
           >
-            Ver a linha Coca-Cola
+            Escolher minha Coca-Cola
             <svg
               className="button-arrow"
               viewBox="0 0 24 24"
@@ -129,7 +156,7 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
             whileHover={reduceMotion ? undefined : { y: -3 }}
             whileTap={reduceMotion ? undefined : { scale: 0.98 }}
           >
-            Explorar o sabor
+            Entrar no momento
           </motion.a>
         </motion.div>
 
