@@ -1,23 +1,26 @@
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState } from 'react';
+import { forwardRef, useImperativeHandle, useRef, useState } from 'react';
 
 const PRODUCTS = [
   {
-    label: 'Coca-Cola Original',
-    shortLabel: 'Original',
-    image: '/assets/coke-original-can-studio.png',
-    caption: 'Rótulo, brilho e o vermelho clássico. Nada além do necessário.',
+    name: 'Original',
+    shortLabel: 'original',
+    image: '/assets/coke-original-350-generated.png',
+    alt: 'Lata de Coca-Cola Original',
+    note: 'Rótulo, brilho e o vermelhinho clássico.',
   },
   {
-    label: 'Coca-Cola Zero Açúcar',
-    shortLabel: 'Zero',
-    image: '/assets/coke-zero-can.webp',
-    caption: 'Mais contraste, zero açúcar e o mesmo ritual gelado.',
+    name: 'Zero',
+    shortLabel: 'zero',
+    image: '/assets/coke-zero-350-generated.webp',
+    alt: 'Lata de Coca-Cola Zero',
+    note: 'Mais contraste, zero açúcar e o mesmo ritual gelado.',
   },
   {
-    label: 'Coca-Cola Diet',
-    shortLabel: 'Diet',
-    image: '/assets/coke-diet-can.webp',
-    caption: 'Leve, seca no final e feita para uma pausa mais leve.',
+    name: 'Diet',
+    shortLabel: 'diet',
+    image: '/assets/coke-diet-350-generated.webp',
+    alt: 'Lata de Coca-Cola Diet',
+    note: 'Leve, cinza e com o vermelho que chama.',
   },
 ] as const;
 
@@ -28,29 +31,9 @@ export const Experience = forwardRef<HTMLElement>(function Experience(_, ref) {
 
   useImperativeHandle(ref, () => sectionRef.current as HTMLElement);
 
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return undefined;
-    }
-
-    const rotation = window.setInterval(() => {
-      setProductIndex((current) => (current + 1) % PRODUCTS.length);
-    }, 4800);
-
-    return () => window.clearInterval(rotation);
-  }, []);
-
-  const showPrevious = () => {
-    setProductIndex((current) => (current - 1 + PRODUCTS.length) % PRODUCTS.length);
-  };
-
-  const showNext = () => {
-    setProductIndex((current) => (current + 1) % PRODUCTS.length);
-  };
-
   return (
     <section id="story" className="section experience-section" ref={sectionRef}>
-      <div className="experience-band">
+      <div className={`experience-band experience-band--${product.shortLabel}`}>
         <div className="experience-fizz" aria-hidden="true">
           <span />
           <span />
@@ -134,41 +117,40 @@ export const Experience = forwardRef<HTMLElement>(function Experience(_, ref) {
 
         <div className="experience-media">
           <div className="experience-media-frame is-can">
-            <div className="experience-product-label" aria-live="polite">
-              <span>{String(productIndex + 1).padStart(2, '0')}—03</span>
-              <strong>{product.shortLabel}</strong>
+            <div className="experience-product-label">
+              <span>0{productIndex + 1} — 03</span>
+              <strong>{product.name}</strong>
             </div>
-            <img
-              key={product.image}
-              className="experience-product-can"
-              src={product.image}
-              alt={`Lata de ${product.label}`}
-              loading="lazy"
-              draggable="false"
-            />
-            <div className="experience-carousel-controls" aria-label="Escolher produto">
-              <button type="button" onClick={showPrevious} aria-label="Produto anterior">
+            <img className="experience-product-can" src={product.image} alt={product.alt} />
+            <div className="experience-carousel-controls">
+              <button
+                type="button"
+                aria-label="Produto anterior"
+                onClick={() => setProductIndex((current) => (current + PRODUCTS.length - 1) % PRODUCTS.length)}
+              >
                 ←
               </button>
-              <div className="experience-carousel-dots">
+              <div className="experience-carousel-dots" aria-label="Produtos">
                 {PRODUCTS.map((item, index) => (
                   <button
-                    type="button"
                     key={item.shortLabel}
+                    type="button"
                     className={index === productIndex ? 'is-active' : undefined}
-                    onClick={() => setProductIndex(index)}
-                    aria-label={`Mostrar Coca-Cola ${item.shortLabel}`}
+                    aria-label={`Ver Coca-Cola ${item.name}`}
                     aria-current={index === productIndex ? 'true' : undefined}
+                    onClick={() => setProductIndex(index)}
                   />
                 ))}
               </div>
-              <button type="button" onClick={showNext} aria-label="Próximo produto">
+              <button
+                type="button"
+                aria-label="Próximo produto"
+                onClick={() => setProductIndex((current) => (current + 1) % PRODUCTS.length)}
+              >
                 →
               </button>
             </div>
-          </div>
-          <div className="experience-caption" aria-live="polite">
-            {product.caption}
+            <p className="experience-caption">{product.note} Nada além do necessário.</p>
           </div>
         </div>
       </div>

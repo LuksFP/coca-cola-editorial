@@ -1,18 +1,8 @@
 type ScrollAnimationRefs = {
   root: HTMLElement;
   hero: HTMLElement;
-  bottle: HTMLElement;
-  experience: HTMLElement;
-  flavors: HTMLElement;
   recipes: HTMLElement;
   cta: HTMLElement;
-};
-
-type BottlePose = {
-  x: number;
-  y: number;
-  scale: number;
-  rotation: number;
 };
 
 type ScrollTarget = {
@@ -42,23 +32,6 @@ function clamp(value: number, min = 0, max = 1) {
 
 function lerp(from: number, to: number, progress: number) {
   return from + (to - from) * progress;
-}
-
-function easeInOut(progress: number) {
-  return progress < 0.5
-    ? 4 * progress * progress * progress
-    : 1 - Math.pow(-2 * progress + 2, 3) / 2;
-}
-
-function mixPose(from: BottlePose, to: BottlePose, progress: number): BottlePose {
-  const eased = easeInOut(clamp(progress));
-
-  return {
-    x: lerp(from.x, to.x, eased),
-    y: lerp(from.y, to.y, eased),
-    scale: lerp(from.scale, to.scale, eased),
-    rotation: lerp(from.rotation, to.rotation, eased),
-  };
 }
 
 function sectionProgressFromRect(rect: DOMRect, startRatio = 1, endRatio = 0) {
@@ -172,10 +145,9 @@ function revealElements(root: HTMLElement, hero: HTMLElement) {
 function buildScrollTargets({
   root,
   hero,
-  flavors,
   recipes,
   cta,
-}: Pick<ScrollAnimationRefs, 'root' | 'hero' | 'flavors' | 'recipes' | 'cta'>) {
+}: Pick<ScrollAnimationRefs, 'root' | 'hero' | 'recipes' | 'cta'>) {
   const targets: ScrollTarget[] = [
     ...queryAll(hero, '.hero-word').map((element) => ({
       element,
@@ -211,18 +183,6 @@ function buildScrollTargets({
       property: 'rotate',
     });
   }
-
-  queryAll(flavors, '.flavor-card').forEach((element, index) => {
-    targets.push({
-      element,
-      from: 0,
-      to: -14 - index * 2,
-      start: 1,
-      end: -0.05,
-      unit: 'px',
-      property: 'translateY',
-    });
-  });
 
   queryAll(recipes, '.recipe-card').forEach((element) => {
     targets.push({
@@ -314,200 +274,23 @@ function applyScrollTarget(target: ScrollTarget, sectionRects: Map<HTMLElement, 
   target.element.style.setProperty('--scroll-y', `${value}${target.unit ?? 'px'}`);
 }
 
-function createBottleController(
-  root: HTMLElement,
-  bottle: HTMLElement,
-  flavors: HTMLElement,
-  experience: HTMLElement,
-) {
-  const flavorSlot = flavors.querySelector<HTMLElement>('[data-flavor-slot]');
-  const bottleImage = bottle.querySelector<HTMLImageElement>('.bottle-image');
-  const bottleHalo = bottle.querySelector<HTMLElement>('.bottle-halo');
-  const bottleShadow = bottle.querySelector<HTMLElement>('.bottle-floor-shadow');
-  const desktopQuery = window.matchMedia('(min-width: 960px)');
-
-  if (!flavorSlot) {
-    return () => undefined;
-  }
-
-  let frame = 0;
-
-  const getBaseCenter = () => {
-    const top = Number.parseFloat(window.getComputedStyle(bottle).top) || window.innerHeight * 0.3;
-    const height = bottle.offsetHeight || bottle.getBoundingClientRect().height || 360;
-
-    return {
-      x: window.innerWidth / 2,
-      y: top + height / 2,
-    };
-  };
-
-  const poseToTarget = (): BottlePose => {
-    const slotRect = flavorSlot.getBoundingClientRect();
-    const base = getBaseCenter();
-    const bottleWidth = bottle.offsetWidth || 180;
-    const bottleHeight = bottleImage?.offsetHeight || bottle.offsetHeight || 360;
-    const widthScale = (slotRect.width * 1.18) / bottleWidth;
-    const heightScale = (slotRect.height * 1.02) / bottleHeight;
-    const targetScale = clamp(Math.min(widthScale, heightScale), 0.28, 0.86);
-
-    return {
-      x: slotRect.left + slotRect.width / 2 - base.x,
-      y: slotRect.top + slotRect.height / 2 - base.y,
-      scale: targetScale,
-      rotation: 0,
-    };
-  };
-
-  const viewportPose = (
-    xRatio: number,
-    yRatio: number,
-    scale: number,
-    rotation: number,
-  ): BottlePose => {
-    const base = getBaseCenter();
-
-    return {
-      x: window.innerWidth * xRatio - base.x,
-      y: window.innerHeight * yRatio - base.y,
-      scale,
-      rotation,
-    };
-  };
-
-  // a lata viajante só entra em cena quando a seção do cotidiano (que já tem a
-  // sua própria lata) sai da tela — antes disso as duas se sobrepõem
-  const getVisibility = () => {
-    const rect = experience.getBoundingClientRect();
-    const fadeStart = window.innerHeight * 0.4;
-    const fadeEnd = window.innerHeight * 0.05;
-
-    return clamp((fadeStart - rect.bottom) / (fadeStart - fadeEnd));
-  };
-
-  const getTravelProgress = () => {
-    const slotRect = flavorSlot.getBoundingClientRect();
-    const slotDocumentCenter = window.scrollY + slotRect.top + slotRect.height / 2;
-    const lockPoint = desktopQuery.matches ? 0.58 : 0.62;
-    const minimumDistance = window.innerHeight * (desktopQuery.matches ? 1.35 : 1.05);
-    const end = Math.max(minimumDistance, slotDocumentCenter - window.innerHeight * lockPoint);
-
-    return clamp(window.scrollY / end);
-  };
-
-  const calculatePose = () => {
-    const isDesktop = desktopQuery.matches;
-    const target = poseToTarget();
-    const progress = getTravelProgress();
-
-    const start: BottlePose = isDesktop
-      ? viewportPose(0.87, 0.56, 0.66, 7)
-      : viewportPose(0.95, 1.0, 0.42, 6);
-
-    const rightGate = isDesktop
-      ? viewportPose(0.82, 0.43, 0.78, 9)
-      : viewportPose(0.56, 0.26, 0.76, -1);
-    const dropGate = isDesktop
-      ? viewportPose(0.82, 0.66, 0.66, 12)
-      : viewportPose(0.52, 0.5, 0.66, 2);
-
-    if (progress < 0.42) {
-      return mixPose(start, rightGate, progress / 0.42);
-    }
-
-    if (progress < 0.72) {
-      return mixPose(rightGate, dropGate, (progress - 0.42) / 0.3);
-    }
-
-    return mixPose(dropGate, target, (progress - 0.72) / 0.28);
-  };
-
-  const update = () => {
-    frame = 0;
-
-    const progress = getTravelProgress();
-    const pose = calculatePose();
-
-    bottle.style.opacity = getVisibility().toFixed(3);
-    bottle.style.transformOrigin = '50% 50%';
-    bottle.style.transform = [
-      'translateX(-50%)',
-      `translate3d(${pose.x.toFixed(2)}px, ${pose.y.toFixed(2)}px, 0)`,
-      `scale(${pose.scale.toFixed(4)})`,
-      `rotate(${pose.rotation.toFixed(2)}deg)`,
-    ].join(' ');
-
-    if (bottleHalo) {
-      bottleHalo.style.opacity = String(lerp(0.9, 0.18, progress));
-    }
-
-    if (bottleShadow) {
-      bottleShadow.style.opacity = String(lerp(1, 0.26, progress));
-    }
-
-    root.style.setProperty('--bottle-lock-progress', progress.toFixed(4));
-  };
-
-  const requestUpdate = () => {
-    if (frame) {
-      return;
-    }
-
-    frame = window.requestAnimationFrame(update);
-  };
-
-  const imageReady = () => requestUpdate();
-
-  bottle.style.opacity = '0';
-  bottle.style.willChange = 'transform, opacity';
-  requestUpdate();
-
-  window.addEventListener('scroll', requestUpdate, { passive: true });
-  window.addEventListener('resize', requestUpdate);
-  flavorSlot.addEventListener('transitionend', requestUpdate);
-  bottleImage?.addEventListener('load', imageReady);
-
-  return () => {
-    if (frame) {
-      window.cancelAnimationFrame(frame);
-    }
-
-    window.removeEventListener('scroll', requestUpdate);
-    window.removeEventListener('resize', requestUpdate);
-    flavorSlot.removeEventListener('transitionend', requestUpdate);
-    bottleImage?.removeEventListener('load', imageReady);
-    root.style.removeProperty('--bottle-lock-progress');
-    bottle.style.removeProperty('will-change');
-    bottle.style.removeProperty('transform');
-    bottle.style.removeProperty('transform-origin');
-    bottle.style.removeProperty('opacity');
-  };
-}
-
 export function initScrollAnimations({
   root,
   hero,
-  bottle,
-  experience,
-  flavors,
   recipes,
   cta,
 }: ScrollAnimationRefs) {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cleanups: Array<() => void> = [];
-  const scrollTargets = buildScrollTargets({ root, hero, flavors, recipes, cta });
-  const sections = [hero, flavors, recipes, cta];
+  const scrollTargets = buildScrollTargets({ root, hero, recipes, cta });
+  const sections = [hero, recipes, cta];
   let frame = 0;
 
   if (prefersReducedMotion) {
-    bottle.style.opacity = '0';
-    return () => {
-      bottle.style.removeProperty('opacity');
-    };
+    return () => undefined;
   }
 
   cleanups.push(revealElements(root, hero));
-  cleanups.push(createBottleController(root, bottle, flavors, experience));
 
   const updateScrollEffects = () => {
     frame = 0;

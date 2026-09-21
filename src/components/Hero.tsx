@@ -137,11 +137,11 @@ export const Hero = forwardRef<HTMLElement, HeroProps>(function Hero(
         >
           <motion.a
             className="button button-primary"
-            href="#lineup"
+            href="#drinks"
             whileHover={reduceMotion ? undefined : { y: -3 }}
             whileTap={reduceMotion ? undefined : { scale: 0.98 }}
           >
-            Escolher minha Coca-Cola
+            Ver os momentos
             <svg
               className="button-arrow"
               viewBox="0 0 24 24"

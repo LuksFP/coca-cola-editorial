@@ -4,7 +4,6 @@ import { motion, useReducedMotion } from 'framer-motion';
 const navLinks = [
   { href: '#hero', label: 'Início' },
   { href: '#story', label: 'O ritual' },
-  { href: '#lineup', label: 'Sabores' },
   { href: '#drinks', label: 'Momentos' },
   { href: '#impact', label: 'Brinde' },
 ];

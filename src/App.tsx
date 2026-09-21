@@ -1,13 +1,15 @@
 import { useLayoutEffect, useRef } from 'react';
-import { Bottle } from './components/Bottle';
 import { AmbientLayers } from './components/AmbientLayers';
 import { CTA } from './components/CTA';
 import { Experience } from './components/Experience';
-import { Flavors, type FlavorItem } from './components/Flavors';
+import { History } from './components/History';
 import { Hero } from './components/Hero';
+import { Moments } from './components/Moments';
 import { Navbar } from './components/Navbar';
+import { Quiz } from './components/Quiz';
 import { Recipes, type RecipeItem } from './components/Recipes';
 import { ScrollProgress } from './components/ScrollProgress';
+import { Serve } from './components/Serve';
 import { type StatItem } from './components/StatsCard';
 import { initScrollAnimations } from './animations/scrollAnimations';
 
@@ -26,89 +28,6 @@ const stats: StatItem[] = [
     value: '1886',
     label: 'desde Atlanta',
     context: 'Mais de um século transformando pausas em memórias.',
-  },
-];
-
-const flavors: FlavorItem[] = [
-  {
-    id: 'classic',
-    index: '01',
-    name: 'Coca-Cola Original',
-    note: 'O sabor clássico que define a marca e continua sendo o centro da história.',
-    detail: 'Vermelho, gelo e reconhecimento imediato em cada detalhe.',
-    image: '/assets/coke-original-can.webp',
-    artX: '0rem',
-    artY: '0rem',
-    artRotate: '0deg',
-    artScale: '1',
-    artWidth: '0rem',
-    accent: '#e41c23',
-    glow: 'rgba(228, 28, 35, 0.32)',
-    format: 'can',
-  },
-  {
-    id: 'zero',
-    index: '02',
-    name: 'Coca-Cola Zero Açúcar',
-    note: 'A mesma assinatura da Coca-Cola, com zero açúcar e presença limpa.',
-    detail: 'Mais contraste, mesma identidade e o mesmo impacto visual de sempre.',
-    image: '/assets/coke-zero-can.webp',
-    artX: '-0.5rem',
-    artY: '0.5rem',
-    artRotate: '-6deg',
-    artScale: '0.98',
-    artWidth: '10.8rem',
-    accent: '#111111',
-    glow: 'rgba(17, 17, 17, 0.2)',
-    format: 'can',
-  },
-  {
-    id: 'diet',
-    index: '03',
-    name: 'Coca-Cola Diet',
-    note: 'Leve no açúcar, seca no final e fiel à experiência Coca-Cola.',
-    detail: 'Uma versão clássica para continuar gelada, icônica e fácil de reconhecer.',
-    image: '/assets/coke-diet-can.webp',
-    artX: '0.25rem',
-    artY: '-0.1rem',
-    artRotate: '-3deg',
-    artScale: '1.02',
-    artWidth: '8.6rem',
-    accent: '#b30f17',
-    glow: 'rgba(179, 15, 23, 0.22)',
-    format: 'can',
-  },
-  {
-    id: 'vanilla',
-    index: '04',
-    name: 'Coca-Cola Vanilla',
-    note: 'Notas cremosas, final doce e aquele brilho de edição especial.',
-    detail: 'Uma versão para servir diferente sem perder a assinatura da marca.',
-    image: '/assets/coke-vanilla-can.webp',
-    artX: '-0.15rem',
-    artY: '-0.25rem',
-    artRotate: '-2deg',
-    artScale: '1.01',
-    artWidth: '10.6rem',
-    accent: '#9a4d2b',
-    glow: 'rgba(154, 77, 43, 0.22)',
-    format: 'can',
-  },
-  {
-    id: 'coffee',
-    index: '05',
-    name: 'Coca-Cola Café',
-    note: 'Coca-Cola com toque de café para uma pausa mais intensa e urbana.',
-    detail: 'O vermelho clássico encontra notas tostadas em uma versão mais marcante.',
-    image: '/assets/coke-coffee-can.webp',
-    artX: '0.25rem',
-    artY: '0rem',
-    artRotate: '4deg',
-    artScale: '0.98',
-    artWidth: '9.2rem',
-    accent: '#5a2a1e',
-    glow: 'rgba(90, 42, 30, 0.24)',
-    format: 'can',
   },
 ];
 
@@ -148,9 +67,7 @@ const recipes: RecipeItem[] = [
 function App() {
   const mainRef = useRef<HTMLElement>(null);
   const heroRef = useRef<HTMLElement>(null);
-  const bottleRef = useRef<HTMLDivElement>(null);
   const experienceRef = useRef<HTMLElement>(null);
-  const flavorsRef = useRef<HTMLElement>(null);
   const recipesRef = useRef<HTMLElement>(null);
   const ctaRef = useRef<HTMLElement>(null);
 
@@ -158,9 +75,6 @@ function App() {
     if (
       !mainRef.current ||
       !heroRef.current ||
-      !bottleRef.current ||
-      !experienceRef.current ||
-      !flavorsRef.current ||
       !recipesRef.current ||
       !ctaRef.current
     ) {
@@ -170,9 +84,6 @@ function App() {
     return initScrollAnimations({
       root: mainRef.current,
       hero: heroRef.current,
-      bottle: bottleRef.current,
-      experience: experienceRef.current,
-      flavors: flavorsRef.current,
       recipes: recipesRef.current,
       cta: ctaRef.current,
     });
@@ -183,13 +94,15 @@ function App() {
       <ScrollProgress />
       <AmbientLayers />
       <Navbar />
-      <Bottle ref={bottleRef} />
 
       <main id="main" className="app-main" ref={mainRef}>
         <Hero ref={heroRef} stats={stats} />
         <Experience ref={experienceRef} />
-        <Flavors ref={flavorsRef} items={flavors} />
+        <Moments />
+        <Serve />
+        <History />
         <Recipes ref={recipesRef} items={recipes} />
+        <Quiz />
         <CTA ref={ctaRef} />
       </main>
     </div>
