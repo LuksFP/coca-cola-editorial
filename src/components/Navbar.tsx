@@ -5,7 +5,8 @@ const navLinks = [
   { href: '#hero', label: 'Início' },
   { href: '#story', label: 'O ritual' },
   { href: '#drinks', label: 'Momentos' },
-  { href: '#impact', label: 'Brinde' },
+  { href: '#serve', label: 'Servir' },
+  { href: '#moments', label: 'Escolher' },
 ];
 
 export function Navbar() {
@@ -52,7 +53,7 @@ export function Navbar() {
 
         <motion.a
           className="nav-cta"
-          href="#impact"
+          href="#drinks"
           whileHover={reduceMotion ? undefined : { y: -1 }}
           whileTap={reduceMotion ? undefined : { scale: 0.98 }}
         >

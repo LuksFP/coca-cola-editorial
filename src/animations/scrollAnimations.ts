@@ -1,8 +1,6 @@
 type ScrollAnimationRefs = {
   root: HTMLElement;
   hero: HTMLElement;
-  recipes: HTMLElement;
-  cta: HTMLElement;
 };
 
 type ScrollTarget = {
@@ -145,9 +143,7 @@ function revealElements(root: HTMLElement, hero: HTMLElement) {
 function buildScrollTargets({
   root,
   hero,
-  recipes,
-  cta,
-}: Pick<ScrollAnimationRefs, 'root' | 'hero' | 'recipes' | 'cta'>) {
+}: Pick<ScrollAnimationRefs, 'root' | 'hero'>) {
   const targets: ScrollTarget[] = [
     ...queryAll(hero, '.hero-word').map((element) => ({
       element,
@@ -170,7 +166,6 @@ function buildScrollTargets({
   ];
 
   const heroStageRing = hero.querySelector<HTMLElement>('.hero-stage-ring');
-  const ctaSphere = cta.querySelector<HTMLElement>('.cta-sphere');
   const allowDecorativeParallax = window.matchMedia('(min-width: 760px)').matches;
 
   if (heroStageRing) {
@@ -181,29 +176,6 @@ function buildScrollTargets({
       start: 0,
       end: 1,
       property: 'rotate',
-    });
-  }
-
-  queryAll(recipes, '.recipe-card').forEach((element) => {
-    targets.push({
-      element,
-      from: 36,
-      to: -12,
-      start: 0.9,
-      end: 0.16,
-      unit: 'px',
-      property: 'translateY',
-    });
-  });
-
-  if (ctaSphere) {
-    targets.push({
-      element: ctaSphere,
-      from: 0.88,
-      to: 1.22,
-      start: 1,
-      end: 0,
-      property: 'scale',
     });
   }
 
@@ -274,16 +246,11 @@ function applyScrollTarget(target: ScrollTarget, sectionRects: Map<HTMLElement, 
   target.element.style.setProperty('--scroll-y', `${value}${target.unit ?? 'px'}`);
 }
 
-export function initScrollAnimations({
-  root,
-  hero,
-  recipes,
-  cta,
-}: ScrollAnimationRefs) {
+export function initScrollAnimations({ root, hero }: ScrollAnimationRefs) {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const cleanups: Array<() => void> = [];
-  const scrollTargets = buildScrollTargets({ root, hero, recipes, cta });
-  const sections = [hero, recipes, cta];
+  const scrollTargets = buildScrollTargets({ root, hero });
+  const sections = [hero];
   let frame = 0;
 
   if (prefersReducedMotion) {
